@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Crave Burger | Burgers & Donuts | Gqeberha's Finest</title>
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+      color: #F5F5F5;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1A1A1A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F97316;
+      border-radius: 20px;
+    }
+
+    /* ========== ULTRA-MODERN NAVIGATION ========== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(8, 8, 12, 0.88);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(249, 115, 22, 0.3);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar.scrolled {
+      padding: 0.7rem 5%;
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(22px);
+      border-bottom-color: #F97316;
+      box-shadow: 0 8px 30px rgba(249, 115, 22, 0.2);
+    }
+
+    .logo {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #FFB347, #FF7B00, #F97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .logo i {
+      color: #F97316;
+      font-size: 1.8rem;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 2px 4px rgba(249,115,22,0.3));
+    }
+
+    .logo:hover {
+      transform: scale(1.02);
+    }
+
+    .logo:hover i {
+      transform: rotate(6deg) scale(1.08);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #f0f0f0;
+      font-weight: 550;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      padding: 0.45rem 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Active nav link styling */
+    .nav-links a.active {
+      color: #F97316;
+      text-shadow: 0 0 6px rgba(249,115,22,0.4);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(95deg, #F97316, #FFB347);
+      border-radius: 3px;
+    }
+
+    /* Animated underline for non-active */
+    .nav-links a:not(.order-now-nav)::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2.5px;
+      background: linear-gradient(95deg, #F97316, #FFB347);
+      transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border-radius: 3px;
+    }
+
+    .nav-links a:not(.order-now-nav):hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:not(.order-now-nav):hover {
+      color: #F97316;
+      transform: translateY(-2px);
+    }
+
+    /* Premium CTA Button */
+    .order-now-nav {
+      background: linear-gradient(125deg, #F97316, #FF8C2E);
+      padding: 0.55rem 1.6rem;
+      border-radius: 50px;
+      color: #0A0A0A !important;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      border: 1px solid rgba(255, 165, 60, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-now-nav i {
+      font-size: 1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .order-now-nav:hover {
+      background: linear-gradient(125deg, #FF8C2E, #F97316);
+      transform: scale(1.05) translateY(-2px);
+      box-shadow: 0 10px 22px rgba(249, 115, 22, 0.6);
+      color: #000 !important;
+    }
+
+    .order-now-nav:hover i {
+      transform: scale(1.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(107deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 100%), 
+                  url('https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-burger {
+      position: absolute;
+      right: 5%;
+      bottom: 15%;
+      width: 260px;
+      height: 260px;
+      animation: floatBurger 3.5s ease-in-out infinite, subtleRotate 8s ease-in-out infinite;
+      filter: drop-shadow(0 20px 25px rgba(0,0,0,0.4));
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .floating-burger-small {
+      position: absolute;
+      left: 3%;
+      top: 20%;
+      width: 130px;
+      height: 130px;
+      animation: floatBurgerSlow 5s ease-in-out infinite, shimmer 3s infinite;
+      filter: drop-shadow(0 15px 20px rgba(249,115,22,0.3));
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .burger-illustration {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .bun-top {
+      width: 100%;
+      height: 40%;
+      background: radial-gradient(ellipse at 30% 40%, #E2A526, #C47D1A);
+      border-radius: 60% 60% 40% 40% / 80% 80% 30% 30%;
+      box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .sesame {
+      position: absolute;
+      background: #F7E6C4;
+      border-radius: 50%;
+      width: 8px;
+      height: 6px;
+    }
+    .lettuce {
+      width: 105%;
+      height: 12%;
+      background: #6B9E3E;
+      border-radius: 30px;
+      margin: 2px 0;
+    }
+    .patty {
+      width: 102%;
+      height: 22%;
+      background: linear-gradient(145deg, #A0522D, #6B2E0E);
+      border-radius: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .cheese {
+      width: 104%;
+      height: 8%;
+      background: #FFC107;
+      border-radius: 10px;
+      margin: 2px 0;
+    }
+    .bun-bottom {
+      width: 98%;
+      height: 18%;
+      background: #C47D1A;
+      border-radius: 40% 40% 50% 50% / 60% 60% 30% 30%;
+      margin-top: 3px;
+    }
+
+    @keyframes floatBurger {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-25px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes floatBurgerSlow {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(-3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    @keyframes subtleRotate {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(3deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes shimmer {
+      0% { opacity: 0.6; filter: drop-shadow(0 0 2px #F97316);}
+      50% { opacity: 1; filter: drop-shadow(0 0 12px #F97316);}
+      100% { opacity: 0.6; filter: drop-shadow(0 0 2px #F97316);}
+    }
+
+    .hero-content {
+      max-width: 620px;
+      animation: fadeUp 0.9s ease-out;
+      z-index: 10;
+    }
+
+    .hero-content .badge {
+      background: rgba(249, 115, 22, 0.2);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #F97316;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(249,115,22,0.5);
+    }
+
+    .hero-content h1 {
+      font-size: 4.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-content h1 span {
+      color: #F97316;
+      text-shadow: 0 0 15px rgba(249,115,22,0.4);
+      border-bottom: 3px solid #F97316;
+      display: inline-block;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      color: #e0e0e0;
+      line-height: 1.5;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #F97316;
+      border: none;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #0A0A0A;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 20px rgba(249,115,22,0.3);
+    }
+
+    .btn-primary:hover {
+      background: #FF8C2E;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px rgba(249,115,22,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #F97316;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      background: rgba(249,115,22,0.2);
+      border-color: #FF8C2E;
+      transform: translateY(-2px);
+    }
+
+    /* Menu Sections */
+    .section {
+      padding: 5rem 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #B0B0B0;
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.1rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 1rem;
+    }
+
+    .menu-card {
+      background: #141414;
+      border-radius: 2rem;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid #2A2A2A;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-12px);
+      border-color: #F97316;
+      box-shadow: 0 25px 35px rgba(249,115,22,0.25);
+    }
+
+    .menu-img {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      transition: transform 0.5s;
+    }
+
+    .menu-card:hover .menu-img {
+      transform: scale(1.02);
+    }
+
+    .menu-img::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(0deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.1) 60%);
+      pointer-events: none;
+    }
+
+    .menu-tag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #F97316;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: black;
+      z-index: 2;
+    }
+
+    .menu-info {
+      padding: 1.5rem;
+    }
+
+    .menu-info h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-desc {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #F97316;
+    }
+
+    .order-icon {
+      background: #2A2A2A;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+      color: white;
+      text-decoration: none;
+    }
+
+    .order-icon i {
+      margin-right: 6px;
+      color: #F97316;
+    }
+
+    .order-icon:hover {
+      background: #F97316;
+      color: #0A0A0A;
+    }
+    .order-icon:hover i {
+      color: #0A0A0A;
+    }
+
+    /* Locations */
+    .locations-section {
+      background: linear-gradient(120deg, #0F0F0F, #050505);
+      padding: 4rem 8%;
+      text-align: center;
+      border-top: 1px solid rgba(249,115,22,0.3);
+      border-bottom: 1px solid rgba(249,115,22,0.3);
+    }
+
+    .locations-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .loc-card {
+      background: #1A1A1A;
+      padding: 0.8rem 1.6rem;
+      border-radius: 80px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #2C2C2C;
+      transition: all 0.2s;
+    }
+
+    .loc-card i {
+      color: #F97316;
+      font-size: 1.1rem;
+    }
+
+    .loc-card:hover {
+      background: #F97316;
+      color: black;
+      transform: scale(1.02);
+    }
+    .loc-card:hover i {
+      color: black;
+    }
+
+    /* Order CTA */
+    .order-cta {
+      background: radial-gradient(circle at 30% 10%, #1F1A14, #000000);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .order-cta h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+    }
+
+    .order-cta p {
+      max-width: 500px;
+      margin: 1rem auto;
+      opacity: 0.8;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: #000;
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      gap: 12px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 60px;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(37,211,102,0.3);
+    }
+
+    .whatsapp-btn:hover {
+      background: #20b859;
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: #030303;
+      padding: 2rem 5%;
+      text-align: center;
+      border-top: 1px solid #222;
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .social-icons {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+    .social-icons a {
+      color: #ccc;
+      font-size: 1.3rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #F97316;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .floating-burger { width: 180px; height: 180px; }
+      .hero-content h1 { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 900px) {
+      .navbar { flex-direction: column; gap: 0.8rem; padding: 1rem 5%; }
+      .nav-links { gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+      .hero { flex-direction: column; text-align: center; padding: 2rem 5%; }
+      .hero-content { text-align: center; margin-bottom: 2rem; }
+      .btn-group { justify-content: center; }
+      .floating-burger, .floating-burger-small { display: none; }
+      .section-title { font-size: 2.2rem; }
+    }
+
+    @media (max-width: 550px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .loc-card { padding: 0.5rem 1rem; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Modern Animated Navbar with Active Highlight -->
+<nav class="navbar" id="mainNavbar">
+  <div class="logo">
+    <i class="fas fa-burger"></i> CRAVE <span>BURGER</span>
+  </div>
+  <div class="nav-links">
+    <a href="#home" data-section="home">Home</a>
+    <a href="#burgers" data-section="burgers">Burgers</a>
+    <a href="#donuts" data-section="donuts">Donuts</a>
+    <a href="#locations" data-section="locations">Locations</a>
+    <a href="#order-now" class="order-now-nav"><i class="fab fa-whatsapp"></i> Order Now</a>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="floating-burger">
+    <div class="burger-illustration">
+      <div class="bun-top">
+        <div class="sesame" style="top: 15px; left: 30px;"></div>
+        <div class="sesame" style="top: 25px; left: 70px;"></div>
+        <div class="sesame" style="top: 10px; left: 100px;"></div>
+        <div class="sesame" style="top: 35px; left: 130px;"></div>
+        <div class="sesame" style="top: 20px; left: 160px;"></div>
+      </div>
+      <div class="lettuce"></div>
+      <div class="cheese"></div>
+      <div class="patty"></div>
+      <div class="lettuce" style="height: 8%;"></div>
+      <div class="bun-bottom"></div>
+    </div>
+  </div>
+  <div class="floating-burger-small">
+    <div class="burger-illustration" style="transform: scale(0.7);">
+      <div class="bun-top" style="background: #E2A526;"></div>
+      <div class="lettuce"></div>
+      <div class="patty" style="background: #A0522D;"></div>
+      <div class="bun-bottom"></div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="badge"><i class="fas fa-fire"></i> Gqeberha's Most Craved</div>
+    <h1>Bite into <span>Burger Bliss</span><br>Fresh. Juicy. Legendary.</h1>
+    <p>Handcrafted patties, secret sauces, and that irresistible smoky flame-grill taste. Crave the difference with every bite.</p>
+    <div class="btn-group">
+      <a href="#burgers" class="btn-primary"><i class="fas fa-utensils"></i> Explore Menu</a>
+      <a href="#order-now" class="btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp Order</a>
+    </div>
+  </div>
+</section>
+
+<!-- BURGERS MENU SECTION (all original images preserved) -->
+<section id="burgers" class="section">
+  <h2 class="section-title">🔥 Crave-worthy Burgers</h2>
+  <div class="section-sub">Every bite is an explosion of flavor. Made fresh when you order.</div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('https://images.pexels.com/photos/327158/pexels-photo-327158.jpeg?auto=compress&cs=tinysrgb&w=600');">
+        <div class="menu-tag">Bestseller</div>
+      </div>
+      <div class="menu-info">
+        <h3>Classic Crave</h3>
+        <div class="menu-desc">Angus beef patty, double melted cheddar, crisp lettuce, tomato, caramelized onions, signature sauce.</div>
+        <div class="price-row">
+          <span class="price">R79</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('images/cheese.jpg');">
+        <div class="menu-tag">Cheese Lover</div>
+      </div>
+      <div class="menu-info">
+        <h3>Cheese Explosion</h3>
+        <div class="menu-desc">Three cheese blend (cheddar, mozzarella, creamy gouda), crispy bacon, jalapeño mayo, toasted brioche.</div>
+        <div class="price-row">
+          <span class="price">R89</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('https://images.pexels.com/photos/3219547/pexels-photo-3219547.jpeg?auto=compress&cs=tinysrgb&w=600');">
+        <div class="menu-tag">Double it up</div>
+      </div>
+      <div class="menu-info">
+        <h3>Double Smash</h3>
+        <div class="menu-desc">Two smashed beef patties, grilled onions, pickles, American cheese, crave sauce, soft potato bun.</div>
+        <div class="price-row">
+          <span class="price">R119</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=600');">
+        <div class="menu-tag">🔥 Hot & Spicy</div>
+      </div>
+      <div class="menu-info">
+        <h3>Spicy Inferno</h3>
+        <div class="menu-desc">Peri-peri glazed patty, ghost pepper cheese, fresh chili, chipotle slaw & cool ranch dressing.</div>
+        <div class="price-row">
+          <span class="price">R99</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW DONUTS SECTION - Sweet treats from Crave Burger -->
+<section id="donuts" class="section" style="background: linear-gradient(135deg, #0F0F0F, #0A0A0A);">
+  <h2 class="section-title">🍩 Sweet Cravings <span style="color:#F97316;">Donuts</span></h2>
+  <div class="section-sub">Freshly baked, glazed to perfection — the perfect sweet companion to your burger.</div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('images/Donut1.png');">
+        <div class="menu-tag">Classic</div>
+      </div>
+      <div class="menu-info">
+        <h3>Glazed Original</h3>
+        <div class="menu-desc">Light, fluffy, and topped with our signature glossy sugar glaze. Simply irresistible.</div>
+        <div class="price-row">
+          <span class="price">R25</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('images/donut.png');">
+        <div class="menu-tag">Chocolate</div>
+      </div>
+      <div class="menu-info">
+        <h3>Chocolate Dream</h3>
+        <div class="menu-desc">Rich chocolate frosting with rainbow sprinkles. A chocolate lover's fantasy.</div>
+        <div class="price-row">
+          <span class="price">R30</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('images/Boston.png');">
+        <div class="menu-tag">Caramel</div>
+      </div>
+      <div class="menu-info">
+        <h3>Salted Caramel</h3>
+        <div class="menu-desc">Buttery caramel drizzle, sea salt flakes, and a hint of vanilla.</div>
+        <div class="price-row">
+          <span class="price">R32</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img" style="background-image: url('images/homer.png');">
+        <div class="menu-tag">Strawberry</div>
+      </div>
+      <div class="menu-info">
+        <h3>Strawberry Sprinkles</h3>
+        <div class="menu-desc">Pink strawberry glaze topped with colorful sprinkles. Fun and fruity!</div>
+        <div class="price-row">
+          <span class="price">R28</span>
+          <a href="#order-now" class="order-icon"><i class="fab fa-whatsapp"></i> Order</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS Section -->
+<section id="locations" class="locations-section">
+  <h2 style="font-size: 2rem; font-weight: 800;"><i class="fas fa-map-marker-alt" style="color:#F97316;"></i> Find Your Crave Spot</h2>
+  <p style="margin-top: 0.5rem; margin-bottom: 1.5rem;">We're serving across Gqeberha & East London — fresh, fast, and fiery.</p>
+  <div class="locations-grid">
+    <div class="loc-card"><i class="fas fa-store"></i> Walmer</div>
+    <div class="loc-card"><i class="fas fa-store"></i> Sunridge</div>
+    <div class="loc-card"><i class="fas fa-store"></i> Summerstrand</div>
+    <div class="loc-card"><i class="fas fa-store"></i> Bay Collective</div>
+    <div class="loc-card"><i class="fas fa-store"></i> East London</div>
+  </div>
+  <div style="margin-top: 2rem; font-size: 0.9rem;"><i class="fas fa-clock"></i> Open daily: 11am – 10pm | Delivery & Takeaway</div>
+</section>
+
+<!-- ORDER CTA -->
+<section id="order-now" class="order-cta">
+  <h2><i class="fab fa-whatsapp" style="color: #25D366;"></i> CRAVE IT NOW?</h2>
+  <p>Skip the queue. Order directly on WhatsApp and get your burger & donut fix fast — delivery or pickup.</p>
+  <a href="https://wa.me/27781234567?text=Hey%20Crave%20Burger!%20I%20want%20to%20order%20some%20delicious%20burgers%20and%20donuts%20%F0%9F%8D%94%20%F0%9F%8D%A9" 
+     target="_blank" class="whatsapp-btn">
+     <i class="fab fa-whatsapp fa-lg"></i> Order on WhatsApp
+  </a>
+  <div style="margin-top: 2rem; font-size: 0.8rem;">📞 Or call us: +27 78 123 4567</div>
+</section>
+
+<footer>
+  <div style="font-weight: 500;">CRAVE BURGER — Burgers & Donuts | Gqeberha's most irresistible 🔥</div>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <div style="margin-top: 1rem;">© 2026 Crave Burger. All cravings satisfied.</div>
+</footer>
+
+<script>
+  // Navbar shrink effect on scroll
+  window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('mainNavbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+    
+    // Active nav highlight based on scroll position
+    const sections = ['home', 'burgers', 'donuts', 'locations'];
+    let current = '';
+    for (let section of sections) {
+      const element = document.getElementById(section);
+      if (element) {
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= 150 && rect.bottom >= 100) {
+          current = section;
+          break;
+        }
+      }
+    }
+    
+    document.querySelectorAll('.nav-links a[data-section]').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('data-section') === current) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Smooth scroll for anchor links + active update
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElem = document.querySelector(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        
+        // Update active class manually after click
+        setTimeout(() => {
+          const sectionId = targetId.substring(1);
+          document.querySelectorAll('.nav-links a[data-section]').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-section') === sectionId) {
+              link.classList.add('active');
+            }
+          });
+        }, 100);
+      }
+    });
+  });
+  
+  // Set initial active state
+  setTimeout(() => {
+    const scrollEvent = new Event('scroll');
+    window.dispatchEvent(scrollEvent);
+  }, 100);
+  
+  console.log("Crave Burger — Burgers & Donuts | Modern navigation with active highlight!");
+</script>
+</body>
+</html>
